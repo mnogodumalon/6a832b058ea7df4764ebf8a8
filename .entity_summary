@@ -1,0 +1,50 @@
+Legend: `!` after a field name = required (from the app's base view) —
+a step form that writes such a field must not submit it empty.
+A lookup field lists its keys after the type (`[lookup/select: a|b|c]`);
+these are the ONLY valid write values — quote them into the brief verbatim,
+the matching labels come from LOOKUP_OPTIONS at runtime.
+`⚙` lists the service methods for that entity, spelled exactly.
+`✚` lists the entity's Enriched* fields and its enrich() signature,
+spelled exactly — quote both verbatim; an invented enriched field or
+a missing map is a guaranteed type error.
+
+Modules — copy these paths verbatim into a subagent brief:
+  @/types/app                            entity types, APP_IDS, LOOKUP_OPTIONS
+  @/types/enriched                       EnrichedSitzungen, EnrichedAnmeldungen, EnrichedProtokolle, EnrichedFeedback, EnrichedNotizen — the COMPLETE list, no other Enriched* type exists
+  @/lib/enrich                           the enrich functions — exact fields and signatures on the `✚` line of each entity below; every listed map is REQUIRED, and no other enriched field exists
+  @/services/livingAppsService           LivingAppsService, createRecordUrl, extractRecordId
+  @/hooks/useDashboardData               useDashboardData
+  @/lib/formatters                       lookupKey, formatDate
+  @/components/blocks/IntentWizardShell  IntentWizardShell
+  @/components/blocks/EntitySelectStep   EntitySelectStep
+  @/components/blocks/StatusBadge        StatusBadge, getStatusColor
+  @/components/blocks/BudgetTracker      BudgetTracker
+There is NO `@/config/appIds`, no `@/config/lookupOptions` and no
+`@/lib/urlUtils` — APP_IDS and LOOKUP_OPTIONS come from `@/types/app`,
+createRecordUrl from the service. Note the lowercase `l` in the service path.
+
+- Mitglieder (mitglieder): vorname![string/text], nachname![string/text], email![string/email], telefon[string/tel], rolle![lookup/select: vorsitzende|stellvertretung|schriftfuehrer|mitglied|gast], abteilung[string/text], eintrittsdatum[date/date], status![lookup/radio: aktiv|inaktiv], profilbild[file], anmerkungen[string/textarea]
+  ⚙ getMitglieder() · getMitgliederEntry(id) · createMitgliederEntry(fields) · updateMitgliederEntry(id, fields) · deleteMitgliederEntry(id)
+- Sitzungen (sitzungen): titel![string/text], sitzungstyp![lookup/select: ordentlich|ausserordentlich|klausur|information], datum_uhrzeit![date/datetimeminute], ende_uhrzeit[date/datetimeminute], ort[string/text], online_link[string/url], einlade_link[string/url], beschreibung[string/textarea], tagesordnungspunkte[string/textarea], eingeladene_mitglieder[multipleapplookup/select], sitzungsstatus![lookup/select: geplant|durchgefuehrt|abgesagt|verschoben], einladung_versandt[bool], versanddatum[date/datetimeminute]
+  ⚙ getSitzungen() · getSitzungenEntry(id) · createSitzungenEntry(fields) · updateSitzungenEntry(id, fields) · deleteSitzungenEntry(id)
+  ✚ EnrichedSitzungen adds ONLY eingeladene_mitgliederName — via enrichSitzungen(sitzungen, { mitgliederMap }), all maps required
+  → eingeladene_mitglieder links to app_id 6a832ad1d0cbaf8b15f5b38c
+- Anmeldungen (anmeldungen): sitzung![applookup/select], vorname![string/text], nachname![string/text], email![string/email], organisation[string/text], teilnahmeart![lookup/radio: vor_ort|online|abwesend], anmerkungen[string/textarea], anmeldezeitpunkt[date/datetimeminute]
+  ⚙ getAnmeldungen() · getAnmeldungenEntry(id) · createAnmeldungenEntry(fields) · updateAnmeldungenEntry(id, fields) · deleteAnmeldungenEntry(id)
+  ✚ EnrichedAnmeldungen adds ONLY sitzungName — via enrichAnmeldungen(anmeldungen, { sitzungenMap }), all maps required
+  → sitzung links to app_id 6a832ad614722243390bf411
+- Protokolle (protokolle): protokoll_titel![string/text], sitzung![applookup/select], erstellungsdatum![date/date], protokollfuehrer[applookup/select], protokolltext![string/textarea], beschluesse[string/textarea], massnahmen[string/textarea], anhang[file], protokollstatus![lookup/select: entwurf|zur_freigabe|freigegeben]
+  ⚙ getProtokolle() · getProtokolleEntry(id) · createProtokolleEntry(fields) · updateProtokolleEntry(id, fields) · deleteProtokolleEntry(id)
+  ✚ EnrichedProtokolle adds ONLY sitzungName, protokollfuehrerName — via enrichProtokolle(protokolle, { sitzungenMap, mitgliederMap }), all maps required
+  → sitzung links to app_id 6a832ad614722243390bf411
+  → protokollfuehrer links to app_id 6a832ad1d0cbaf8b15f5b38c
+- Feedback (feedback): sitzung![applookup/select], thema![string/text], vorname![string/text], nachname![string/text], email[string/email], bewertung![lookup/radio: sehr_gut|gut|befriedigend|verbesserungswuerdig|unzureichend], feedback_text![string/textarea], feedback_datum[date/date]
+  ⚙ getFeedback() · getFeedbackEntry(id) · createFeedbackEntry(fields) · updateFeedbackEntry(id, fields) · deleteFeedbackEntry(id)
+  ✚ EnrichedFeedback adds ONLY sitzungName — via enrichFeedback(feedback, { sitzungenMap }), all maps required
+  → sitzung links to app_id 6a832ad614722243390bf411
+- Notizen (notizen): notiz_titel![string/text], notiz_text![string/textarea], kategorie[lookup/select: aufgabe|erinnerung|wichtig|vertraulich|allgemein], sitzung[applookup/select], mitglied[applookup/select], protokoll[applookup/select], erstellt_vorname[string/text], erstellt_nachname[string/text], notiz_datum[date/date]
+  ⚙ getNotizen() · getNotizenEntry(id) · createNotizenEntry(fields) · updateNotizenEntry(id, fields) · deleteNotizenEntry(id)
+  ✚ EnrichedNotizen adds ONLY sitzungName, mitgliedName, protokollName — via enrichNotizen(notizen, { sitzungenMap, mitgliederMap, protokolleMap }), all maps required
+  → sitzung links to app_id 6a832ad614722243390bf411
+  → mitglied links to app_id 6a832ad1d0cbaf8b15f5b38c
+  → protokoll links to app_id 6a832ad827b0a1a2208b8826

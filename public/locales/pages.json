@@ -1,0 +1,39 @@
+{
+  "pages": {
+    "en": {
+      "Aktive Mitglieder": "Active Members",
+      "Alle Protokolle sind freigegeben.": "All Protocols are Approved.",
+      "Anmeldungen (ausstehend)": "Registrations (Pending)",
+      "Anstehende Sitzungen": "Upcoming Sessions",
+      "Einladung als versandt markieren": "Mark Invitation as Sent",
+      "Einladung ausstehend": "Invitation Pending",
+      "Einladung versandt": "Invitation Sent",
+      "Einladungen ausstehend": "Invitations Pending",
+      "Entwurf": "Draft",
+      "Keine anstehenden Sitzungen geplant.": "No upcoming sessions scheduled.",
+      "Keine anstehenden Sitzungen — neue Sitzung planen?": "No upcoming sessions — schedule a new session?",
+      "Kommende Sitzungen": "Upcoming Sessions",
+      "Neue Sitzung": "New Session",
+      "Nächste Sitzung: {0} am {1}": "Next Session: {0} on {1}",
+      "Protokoll": "Protocol",
+      "Protokoll erstellen": "Create Protocol",
+      "Protokoll freigeben": "Approve Protocol",
+      "Protokoll freigegeben": "Protocol Approved",
+      "Protokoll zur Freigabe eingereicht": "Protocol Submitted for Approval",
+      "Protokolle zur Freigabe": "Protocols for Approval",
+      "Protokolle — Ausstehend": "Protocols — Pending",
+      "Sitzung": "Session",
+      "Sitzung planen": "Schedule Session",
+      "Sitzungszeit aktualisiert": "Session Time Updated",
+      "Zur Freigabe": "For Approval",
+      "Zur Freigabe senden": "Send for Approval",
+      "{0} — Einladung als versandt markiert": "{0} — Invitation Marked as Sent",
+      "{0} — verschoben": "{0} — postponed",
+      "— Einladungen noch nicht versandt.": "— Invitations not yet sent.",
+      "— Einladungsmail noch nicht versandt.": "— Invitation email not yet sent.",
+      "✓ Freigeben": "✓ Approve",
+      "✓ Versandt": "✓ Sent"
+    }
+  },
+  "v": 1
+}

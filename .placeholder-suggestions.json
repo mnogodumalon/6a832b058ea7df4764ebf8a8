@@ -1,0 +1,69 @@
+{
+  "MitgliederDialog.tsx": {
+    "vorname": "z. B. Anna",
+    "nachname": "z. B. Mueller",
+    "email": "z. B. anna@beispiel.de",
+    "telefon": "z. B. +49 30 123456",
+    "rolle": "Wähle eine Rolle",
+    "abteilung": "z. B. IT, Verwaltung",
+    "eintrittsdatum": "Wann getreten ein?",
+    "status": "Status des Mitglieds",
+    "anmerkungen": "Besonderheiten, Kontakte..."
+  },
+  "SitzungenDialog.tsx": {
+    "titel": "z. B. Hauptversammlung 2026",
+    "sitzungstyp": "Wähle einen Typ",
+    "datum_uhrzeit": "Startzeit der Sitzung",
+    "ende_uhrzeit": "Geplantes Ende",
+    "ort": "z. B. Saal A, Raum 201",
+    "online_link": "Zoom-Link oder Teams-URL",
+    "einlade_link": "Öffentlicher Link",
+    "beschreibung": "Agenda, Vorbereitungen...",
+    "tagesordnungspunkte": "TOP pro Zeile",
+    "eingeladene_mitglieder": "Mitglieder wählen",
+    "sitzungsstatus": "Status der Sitzung",
+    "einladung_versandt": "Wurde versendet?",
+    "versanddatum": "Wann versendet?"
+  },
+  "AnmeldungenDialog.tsx": {
+    "sitzung": "Welche Sitzung?",
+    "vorname": "z. B. Peter",
+    "nachname": "z. B. Schmidt",
+    "email": "z. B. peter@beispiel.de",
+    "organisation": "z. B. Abteilung XY",
+    "teilnahmeart": "Wie teilnehmen?",
+    "anmerkungen": "Besondere Wünsche...",
+    "anmeldezeitpunkt": "Zeitstempel der Anmeldung"
+  },
+  "ProtokolleDialog.tsx": {
+    "protokoll_titel": "z. B. Protokoll HV 2026-01",
+    "sitzung": "Welche Sitzung?",
+    "erstellungsdatum": "Datum erstellt",
+    "protokollfuehrer": "Wer protokolliert?",
+    "protokolltext": "Diskussionen, Ergebnisse...",
+    "beschluesse": "Beschlüsse — ein pro Zeile",
+    "massnahmen": "Aufgaben, Verantwortliche...",
+    "protokollstatus": "Status des Protokolls"
+  },
+  "FeedbackDialog.tsx": {
+    "sitzung": "Zu welcher Sitzung?",
+    "thema": "z. B. TOP 3: Finanzplanung",
+    "vorname": "z. B. Maria",
+    "nachname": "z. B. Klein",
+    "email": "z. B. maria@beispiel.de",
+    "bewertung": "Wie war die Sitzung?",
+    "feedback_text": "Deine Gedanken, Verbesserungen...",
+    "feedback_datum": "Datum des Feedbacks"
+  },
+  "NotizenDialog.tsx": {
+    "notiz_titel": "z. B. Entscheidung TOP 2",
+    "notiz_text": "Notiz — Stichpunkte, Details...",
+    "kategorie": "Wie kategorisieren?",
+    "sitzung": "Welche Sitzung?",
+    "mitglied": "Welches Mitglied?",
+    "protokoll": "Welches Protokoll?",
+    "erstellt_vorname": "z. B. Thomas",
+    "erstellt_nachname": "z. B. Wagner",
+    "notiz_datum": "Datum der Notiz"
+  }
+}

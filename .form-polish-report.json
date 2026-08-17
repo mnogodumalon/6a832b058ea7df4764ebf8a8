@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "Mitglieder": {
+      "placeholders_set": 9,
+      "defaults_keys": ["rolle", "status", "eintrittsdatum"],
+      "computed_keys": [],
+      "reason": "Reine Stammdaten — keine Zahlenfelder, keine Dateums-Paare mit Produkten, keine applookup-Ketten zu Preis-Feldern. Role und Status bekommen sinnvolle Lookup-Defaults, Eintrittsdatum auf heute."
+    },
+    "Sitzungen": {
+      "placeholders_set": 13,
+      "defaults_keys": ["sitzungstyp", "sitzungsstatus", "datum_uhrzeit", "ende_uhrzeit", "einladung_versandt"],
+      "computed_keys": ["_sitzung_dauer_minuten"],
+      "reason": "Datumspaar (datum_uhrzeit, ende_uhrzeit) → Dauer-Berechnung in Minuten als Hilffeld. Keine Preise, keine Geldberechnung. Bool-Default für einladung_versandt auf false, Lookup-Defaults für Typ und Status."
+    },
+    "Anmeldungen": {
+      "placeholders_set": 8,
+      "defaults_keys": ["teilnahmeart", "anmeldezeitpunkt"],
+      "computed_keys": [],
+      "reason": "Applookup auf Sitzungen (kein Preis-Target), Personendaten, Teilnahmeart-Lookup. Kein Datumspaar, keine berechenbaren Felder. Defaults für Teilnahmeart und Timestamp-Erfassung."
+    },
+    "Protokolle": {
+      "placeholders_set": 8,
+      "defaults_keys": ["erstellungsdatum", "protokollstatus"],
+      "computed_keys": [],
+      "reason": "Applookups auf Sitzungen und Mitglieder (keine Preis-Targets). Textareas für Protokoll, Beschlüsse, Maßnahmen. Kein Datumspaar, keine Arithmetik. Defaults: heute + Entwurf-Status."
+    },
+    "Feedback": {
+      "placeholders_set": 8,
+      "defaults_keys": ["bewertung", "feedback_datum"],
+      "computed_keys": [],
+      "reason": "Applookup auf Sitzungen, Bewertung ist lookup/radio (nicht number), Personendaten. Kein Datumspaar, keine Geldberechnung möglich. Defaults: gut-Bewertung, Datum heute."
+    },
+    "Notizen": {
+      "placeholders_set": 9,
+      "defaults_keys": ["kategorie", "notiz_datum"],
+      "computed_keys": [],
+      "reason": "Optionale Applookups auf Sitzungen, Mitglieder, Protokolle (keine Preis-Targets). Kategorie-Lookup für Klassifizierung. Keine Datumspaar, keine Berechnung. Defaults: Allgemein-Kategorie, Datum heute."
+    }
+  }
+}
