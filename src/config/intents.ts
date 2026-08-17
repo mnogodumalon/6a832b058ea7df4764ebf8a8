@@ -20,6 +20,7 @@
 import type { ComponentType } from 'react';
 
 // <custom:intent-imports>
+import { IconMailForward, IconFileDescription } from '@tabler/icons-react';
 // </custom:intent-imports>
 
 export interface IntentLink {
@@ -42,6 +43,8 @@ export interface IntentLink {
 
 export const INTENTS: IntentLink[] = [
   // <custom:intents>
+  { path: '/intents/einladung-versenden', label: { de: 'Einladung versenden', en: 'Send invitation' }, icon: IconMailForward, description: 'Mitglieder zu einer Sitzung einladen und Einladungsmail versenden' },
+  { path: '/intents/protokoll-erstellen', label: { de: 'Protokoll erstellen', en: 'Create minutes' }, icon: IconFileDescription, description: 'Protokoll zu einer durchgeführten Sitzung anlegen' },
   // </custom:intents>
 ];
 
@@ -52,4 +55,4 @@ export const INTENTS: IntentLink[] = [
  * purpose — a scaffold update resets it to false (self-healing if Phase 2
  * never ran).
  */
-export const INTENTS_PENDING = true;
+export const INTENTS_PENDING = false;

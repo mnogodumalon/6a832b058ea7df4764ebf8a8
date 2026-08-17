@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "pages": [
+    {
+      "slug": "anmeldung",
+      "component": "Anmeldung",
+      "title": "Sitzungsanmeldung",
+      "link_param": {
+        "name": "sitzung_id",
+        "entity": "sitzungen",
+        "label_field": "titel",
+        "secondary_field": "datum_uhrzeit"
+      },
+      "endpoints": [
+        {
+          "entity": "sitzungen",
+          "op": "list",
+          "fields": [
+            "titel",
+            "sitzungstyp",
+            "datum_uhrzeit",
+            "ende_uhrzeit",
+            "ort",
+            "online_link",
+            "beschreibung",
+            "tagesordnungspunkte"
+          ],
+          "scope_description": "zeigt alle Sitzungen, zu denen ein Einlade-Link versandt wurde"
+        },
+        {
+          "entity": "anmeldungen",
+          "op": "create",
+          "fields": [
+            "vorname",
+            "nachname",
+            "email",
+            "organisation",
+            "teilnahmeart",
+            "anmerkungen",
+            "sitzung",
+            "anmeldezeitpunkt"
+          ]
+        }
+      ]
+    }
+  ]
+}

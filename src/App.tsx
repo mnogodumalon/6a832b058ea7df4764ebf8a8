@@ -23,6 +23,8 @@ import FeedbackDetailPage from '@/pages/FeedbackDetailPage';
 import NotizenPage from '@/pages/NotizenPage';
 import NotizenDetailPage from '@/pages/NotizenDetailPage';
 // <custom:imports>
+const IntentEinladungVersendenPage = lazy(() => import('@/pages/intents/EinladungVersendenPage'));
+const IntentProtokollErstellenPage = lazy(() => import('@/pages/intents/ProtokollErstellenPage'));
 // </custom:imports>
 
 // Lazy: public pages live outside <Layout> and only load on /#/public/:slug —
@@ -77,6 +79,8 @@ export default function App() {
                 <Route path="admin" element={<AdminPage />} />
                 <Route path="verwaltung/oeffentliche-seiten" element={<PublicPagesAdmin />} />
                 {/* <custom:routes> */}
+                <Route path="intents/einladung-versenden" element={<Suspense fallback={null}><IntentEinladungVersendenPage /></Suspense>} />
+                <Route path="intents/protokoll-erstellen" element={<Suspense fallback={null}><IntentProtokollErstellenPage /></Suspense>} />
                 {/* </custom:routes> */}
               </Route>
             </Routes>

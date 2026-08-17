@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
 import { format } from 'date-fns';
-import { de } from 'date-fns/locale';
 import {
   IconCalendar,
   IconMapPin,
@@ -23,7 +22,7 @@ import {
   type PublicPageConfig,
   type PublicRecordResult,
 } from '@/lib/publicClient';
-import { tx } from '@/i18n';
+import { tx, dateFnsLocale } from '@/i18n';
 
 // ---------------------------------------------------------------------------
 // Types
@@ -45,7 +44,7 @@ interface FormState {
   nachname: string;
   email: string;
   organisation: string;
-  teilnahmeart: string;
+  teilnahmeartKey: string;
   anmerkungen: string;
 }
 
@@ -57,7 +56,7 @@ function formatDateTime(value: string | null | undefined): string {
   if (!value) return '';
   try {
     const d = new Date(value);
-    return format(d, "EEEE, d. MMMM yyyy, HH:mm 'Uhr'", { locale: de });
+    return format(d, "EEEE, d. MMMM yyyy, HH:mm 'Uhr'", { locale: dateFnsLocale() });
   } catch {
     return value;
   }
@@ -67,7 +66,7 @@ function formatTime(value: string | null | undefined): string {
   if (!value) return '';
   try {
     const d = new Date(value);
-    return format(d, "HH:mm 'Uhr'", { locale: de });
+    return format(d, "HH:mm 'Uhr'", { locale: dateFnsLocale() });
   } catch {
     return value;
   }
@@ -255,7 +254,7 @@ function Anmeldeformular({ form, onChange, onFocus, submitting, error, onSubmit 
             <label
               key={key}
               className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-3 cursor-pointer text-sm transition-colors ${
-                form.teilnahmeart === key
+                form.teilnahmeartKey === key
                   ? 'border-primary bg-primary/8 font-medium'
                   : 'hover:bg-muted/50'
               }`}
@@ -264,8 +263,8 @@ function Anmeldeformular({ form, onChange, onFocus, submitting, error, onSubmit 
                 type="radio"
                 name="teilnahmeart"
                 value={key}
-                checked={form.teilnahmeart === key}
-                onChange={set('teilnahmeart')}
+                checked={form.teilnahmeartKey === key}
+                onChange={set('teilnahmeartKey')}
                 required
                 className="accent-primary"
               />
@@ -357,7 +356,7 @@ export default function Anmeldung() {
     nachname: '',
     email: '',
     organisation: '',
-    teilnahmeart: '',
+    teilnahmeartKey: '',
     anmerkungen: '',
   });
   const [submitting, setSubmitting] = useState(false);
@@ -417,7 +416,7 @@ export default function Anmeldung() {
 
     try {
       const createEp = page.endpoints?.find(e => e.op === 'create' && e.entity === 'anmeldungen');
-      if (!createEp) throw new Error('no create endpoint');
+      if (!createEp) throw new Error(tx('no create endpoint'));
 
       const sitzungenEp = page.endpoints?.find(e => e.op === 'list' && e.entity === 'sitzungen');
       const sitzungenAppId = sitzungenEp?.app_id ?? page.app_id;
@@ -428,7 +427,7 @@ export default function Anmeldung() {
         vorname: form.vorname,
         nachname: form.nachname,
         email: form.email,
-        teilnahmeart: form.teilnahmeart,
+        teilnahmeart: form.teilnahmeartKey,
         anmeldezeitpunkt: now,
         sitzung: recordRef(cfg, page, sitzungenAppId, sitzungId),
       };
